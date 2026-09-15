@@ -1,1 +1,406 @@
 @import 'tailwindcss';
+
+/* ========= Fonts setup ========= */
+
+/* KALAM */
+@font-face {
+    font-family: 'Kalam';
+    src: url('/fonts/kalam/Kalam-Regular.ttf') format('truetype');
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Kalam';
+    src: url('/fonts/kalam/Kalam-Bold.ttf') format('truetype');
+    font-weight: 700;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Kalam';
+    src: url('/fonts/kalam/Kalam-Light.ttf') format('truetype');
+    font-weight: 300;
+    font-style: normal;
+    font-display: swap;
+}
+/* KALAM */
+
+/* POPPINS */
+
+@font-face {
+    font-family: 'Poppins';
+    src: url('/fonts/poppins/Poppins-SemiBold.ttf') format('truetype');
+    font-weight: 500;
+    font-style: normal;
+    font-display: swap;
+}
+@font-face {
+    font-family: 'Poppins';
+    src: url('/fonts/poppins/Poppins-Light.ttf') format('truetype');
+    font-weight: 300;
+    font-style: normal;
+    font-display: swap;
+}
+
+/* POPPINS */
+
+
+/* ========= Fonts setup ========= */
+
+:root {
+
+    /* -------------------------
+       Backgrounds
+       ------------------------- */
+
+    --background: #020B12;
+    --background-secondary: #06131F;
+    --background-tertiary: #0A1A28;
+
+    /* Cards */
+    --card: #0B1B2A;
+    --card-hover: #102538;
+
+    /* -------------------------
+       Borders
+       ------------------------- */
+
+    --border: #1D3447;
+    --border-light: #29445A;
+    --border-active: #3A5368;
+
+    /* -------------------------
+       Brand / Accent
+       ------------------------- */
+
+    --primary: #FFDB57;
+    --primary-hover: #FFE477;
+    --primary-active: #F5CC3E;
+
+    /* Dark text on yellow */
+    --primary-foreground: #071018;
+
+    /* -------------------------
+       Text
+       ------------------------- */
+
+    --foreground: #F5F7F8;
+    --text-primary: #F5F7F8;
+    --text-secondary: #A8B5BF;
+    --text-muted: #71818D;
+
+    /* -------------------------
+       Status
+       ------------------------- */
+
+    --success: #4ADE80;
+    --warning: #FFDB57;
+    --danger: #FF5C5C;
+    --info: #60A5FA;
+
+    /* -------------------------
+       Radius
+       ------------------------- */
+
+    --radius-sm: 8px;
+    --radius-md: 12px;
+    --radius-lg: 16px;
+    --radius-xl: 20px;
+    --radius-2xl: 24px;
+
+    /* -------------------------
+       Shadows
+       ------------------------- */
+
+    --shadow-card:
+        0 8px 30px rgba(0, 0, 0, 0.25);
+
+    --shadow-yellow:
+        0 8px 30px rgba(255, 219, 87, 0.12);
+
+    /* -------------------------
+       Fonts
+       ------------------------- */
+
+    --font-primary: 'Poppins', sans-serif;
+    --font-handwritten: 'Kalam', cursive;
+}
+
+
+/* =========================================================
+   TAILWIND THEME
+   ========================================================= */
+
+@theme {
+
+    --color-background: var(--background);
+    --color-background-secondary: var(--background-secondary);
+    --color-background-tertiary: var(--background-tertiary);
+
+    --color-card: var(--card);
+    --color-card-hover: var(--card-hover);
+
+    --color-border: var(--border);
+    --color-border-light: var(--border-light);
+    --color-border-active: var(--border-active);
+
+    --color-primary: var(--primary);
+    --color-primary-hover: var(--primary-hover);
+    --color-primary-active: var(--primary-active);
+
+    --color-foreground: var(--foreground);
+    --color-text-primary: var(--text-primary);
+    --color-text-secondary: var(--text-secondary);
+    --color-text-muted: var(--text-muted);
+
+    --color-success: var(--success);
+    --color-warning: var(--warning);
+    --color-danger: var(--danger);
+    --color-info: var(--info);
+
+    --font-sans: 'Poppins', sans-serif;
+    --font-handwritten: 'Kalam', cursive;
+
+    --radius-sm: var(--radius-sm);
+    --radius-md: var(--radius-md);
+    --radius-lg: var(--radius-lg);
+    --radius-xl: var(--radius-xl);
+    --radius-2xl: var(--radius-2xl);
+}
+
+
+/* =========================================================
+   GLOBAL
+   ========================================================= */
+
+html {
+    background: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-primary);
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+
+    background:
+        radial-gradient(
+            circle at 50% -10%,
+            rgba(18, 50, 72, 0.28),
+            transparent 40%
+        ),
+        var(--background);
+
+    color: var(--foreground);
+
+    font-family: var(--font-primary);
+
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+
+/* =========================================================
+   TYPOGRAPHY
+   ========================================================= */
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+    margin: 0;
+    color: var(--text-primary);
+    font-family: var(--font-primary);
+}
+
+p {
+    color: var(--text-secondary);
+}
+
+.handwritten {
+    font-family: var(--font-handwritten);
+}
+
+.text-primary {
+    color: var(--text-primary);
+}
+
+.text-secondary {
+    color: var(--text-secondary);
+}
+
+.text-muted {
+    color: var(--text-muted);
+}
+
+
+/* =========================================================
+   BUTTONS
+   ========================================================= */
+
+.btn-primary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    min-height: 44px;
+    padding: 0 20px;
+
+    border: none;
+    border-radius: var(--radius-md);
+
+    background: var(--primary);
+    color: var(--primary-foreground);
+
+    font-family: var(--font-primary);
+    font-size: 14px;
+    font-weight: 600;
+
+    cursor: pointer;
+
+    transition:
+        background 0.2s ease,
+        transform 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+.btn-primary:hover {
+    background: var(--primary-hover);
+    transform: translateY(-1px);
+    box-shadow: var(--shadow-yellow);
+}
+
+.btn-primary:active {
+    background: var(--primary-active);
+    transform: translateY(0);
+}
+
+
+.btn-secondary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    min-height: 44px;
+    padding: 0 20px;
+
+    border: 1px solid var(--border-light);
+    border-radius: var(--radius-md);
+
+    background: var(--card);
+    color: var(--text-primary);
+
+    font-family: var(--font-primary);
+    font-size: 14px;
+    font-weight: 600;
+
+    cursor: pointer;
+
+    transition:
+        background 0.2s ease,
+        border-color 0.2s ease;
+}
+
+.btn-secondary:hover {
+    background: var(--card-hover);
+    border-color: var(--border-active);
+}
+
+
+/* =========================================================
+   CARDS
+   ========================================================= */
+
+.card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+
+    box-shadow: var(--shadow-card);
+
+    transition:
+        background 0.2s ease,
+        border-color 0.2s ease,
+        transform 0.2s ease;
+}
+
+.card:hover {
+    background: var(--card-hover);
+    border-color: var(--border-light);
+}
+
+
+/* =========================================================
+   INPUTS
+   ========================================================= */
+
+.input {
+    width: 100%;
+    box-sizing: border-box;
+
+    padding: 12px 14px;
+
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+
+    background: var(--background-tertiary);
+    color: var(--text-primary);
+
+    font-family: var(--font-primary);
+    font-size: 14px;
+
+    outline: none;
+
+    transition:
+        border-color 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+.input::placeholder {
+    color: var(--text-muted);
+}
+
+.input:focus {
+    border-color: var(--primary);
+
+    box-shadow:
+        0 0 0 3px rgba(255, 219, 87, 0.08);
+}
+
+
+/* =========================================================
+   SELECTION
+   ========================================================= */
+
+::selection {
+    background: var(--primary);
+    color: var(--primary-foreground);
+}
+
+
+/* =========================================================
+   SCROLLBAR
+   ========================================================= */
+
+::-webkit-scrollbar {
+    width: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--background);
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--border-light);
+    border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: var(--border-active);
+}

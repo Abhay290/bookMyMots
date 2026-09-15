@@ -1,0 +1,42 @@
+generator client {
+    provider = "prisma-client-js"
+}
+
+datasource db {
+    provider = "sqlite"
+    url      = env("DB_URL")
+}
+
+model User {
+    id        String   @id @default(uuid())
+    createdAt DateTime @default(now())
+    updatedAt DateTime @updatedAt
+    firstName String
+    lastName  String?
+    email     String   @unique
+    phone     String?  @unique
+    password  String
+
+    dateOfBirth DateTime?
+
+    isEmailVerified Boolean @default(false)
+    isPhoneVerified Boolean @default(false)
+
+    isAdmin Boolean @default(false)
+    isActive  Boolean @default(true)
+    isBlocked Boolean @default(false)
+
+    orders Orders[]
+}
+
+model Orders{
+    id        String   @id @default(uuid())
+    createdAt DateTime @default(now())
+    updatedAt DateTime @updatedAt
+    userId String
+
+    user User @relation(fields: [userId],references: [id])
+}
+
+
+
