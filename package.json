@@ -20,8 +20,11 @@
 	},
 	"dependencies": {
 		"@prisma/client": "6.19",
+		"joi": "^18.2.9",
 		"jsonwebtoken": "^9.0.3",
+		"moment": "^2.31.0",
 		"prisma": "6.19",
+		"qrcode": "^1.5.4",
 		"razorpay": "^2.9.8",
 		"sqlite": "^5.1.1"
 	}
